@@ -196,13 +196,14 @@
         '<p>' + esc(p.goal) + '</p>' +
         (ready ? progressBar(d, p.lessons.length) : '') +
         '<div class="meta"><span class="chip">⏱ ' + esc(p.duration) + '</span><span class="chip">' + phaseSize(p) + '</span>' +
-        (ready ? '<span class="chip accent">Đã có nội dung</span>' : '<span class="chip">Sắp ra mắt</span>') + '</div></a>';
+        (d ? '<span class="chip ok">✓ ' + d + '/' + p.lessons.length + '</span>' : '') +
+        (ready ? '' : '<span class="chip">Sắp ra mắt</span>') + '</div></a>';
     }).join('');
 
     view.innerHTML =
       '<section class="hero">' +
         '<span class="chip accent">Java 25 LTS · Spring Boot 4.x</span>' +
-        '<h1>Từ <em>zero</em> đến <em>hero</em> với Java &amp; Spring Boot</h1>' +
+        '<h1>Học Java, xây ứng dụng với <em>Spring Boot</em></h1>' +
         '<p>Bắt đầu với Java, xây REST API bằng Spring Boot, rồi áp dụng kiến thức vào các dự án thực chiến. Lộ trình có ví dụ mã nguồn, bài tập và trắc nghiệm.</p>' +
         '<div class="hero-actions"><a class="btn primary" href="#/lesson/' + (resume ? state.lastLesson : firstReady) + '">' + (resume ? 'Học tiếp · ' + esc(META.get(state.lastLesson).lesson.title) : 'Bắt đầu học ngay →') + '</a><a class="btn" href="#/phase/12">Xem dự án thực chiến</a></div>' +
       '</section>' +
